@@ -1,1 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WalletPersona Lab — Onchain Behavior Profiler</title><meta name="description" content="Onchain wallet behavior profiler for copytrade and risk intelligence."><link rel="stylesheet" href="style.css"></head><body><header><nav><div class="brand"><span></span>WalletPersona Lab</div><button id="loadDemo">Load Wallet Sample</button><button id="exportReport">Export Memo</button></nav><section class="hero"><div><p class="eyebrow">Onchain Behavior Intelligence</p><h1>Turn wallet activity into a strategy fingerprint.</h1><p>Profile risk appetite, trading discipline, timing behavior, and copytrade suitability from wallet activity. MiMo turns the feature map into a human-readable strategy memo.</p></div><aside class="persona-card"><small>Wallet Persona</small><h2 id="persona">—</h2><p id="personaDesc">Load wallet sample to profile behavior.</p><div class="score-row"><span>Copytrade Fit</span><strong id="copyScore">—</strong></div><div class="score-row"><span>Risk Appetite</span><strong id="riskScore">—</strong></div></aside></section></header><main><section class="grid"><section class="panel input"><div class="head"><h2>Wallet Activity Sample</h2><small>trades / PnL / timing / holding behavior</small></div><textarea id="walletInput" spellcheck="false"></textarea><button id="analyzeBtn" class="primary">Analyze wallet persona</button></section><section class="panel radar"><div class="head"><h2>Behavior Radar</h2><small>normalized profile vectors</small></div><canvas id="radar" width="520" height="420"></canvas></section><section class="panel metrics"><div class="head"><h2>Strategy Fingerprint</h2><small>interpretable behavior tags</small></div><div id="metrics"></div></section><section class="panel timeline"><div class="head"><h2>Trade Timeline</h2><small>sample activity sequence</small></div><div id="timeline"></div></section><section class="panel memo"><div class="head"><h2>MiMo Reasoning Memo</h2><small>copytrade caution summary</small></div><pre id="memo">Load a sample wallet to generate memo.</pre></section><section class="panel report"><div class="head"><h2>Exportable Report</h2><small>Markdown proof output</small></div><pre id="report">No report generated.</pre></section></section></main><footer>WalletPersona Lab · Onchain wallet behavior profiler · MiMo-ready</footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WalletPersona Lab — Live Demo</title>
+  <meta name="description" content="Onchain wallet behavior profiler for copytrade and risk intelligence.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <div class="brand"><span></span>WalletPersona Lab</div>
+    <a href="#demo">Live Demo</a>
+    <a href="docs/WalletPersonaLab_Proof.zip">Proof ZIP</a>
+    <button type="button" id="navSample">Load sample</button>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Onchain Behavior Intelligence</p>
+      <h1>Profile wallet behavior before you copytrade.</h1>
+      <p>WalletPersona Lab turns wallet activity into a persona card, behavior radar, strategy fingerprint, copytrade suitability score, and MiMo-ready reasoning memo.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#demo">Open live demo</a>
+        <button type="button" class="btn" id="heroRun">Run sample now</button>
+      </div>
+    </div>
+    <aside class="persona-card">
+      <small>Current Persona</small>
+      <h2 id="persona">No wallet loaded</h2>
+      <p id="personaDesc">Click a sample below to run the demo.</p>
+      <div class="score-row"><span>Copytrade Fit</span><strong id="copyScore">—</strong></div>
+      <div class="score-row"><span>Risk Appetite</span><strong id="riskScore">—</strong></div>
+    </aside>
+  </section>
+</header>
+
+<main id="demo">
+  <section class="demo-banner">
+    <div>
+      <p class="eyebrow">Live Demo</p>
+      <h2>Choose a wallet sample, then analyze it.</h2>
+      <p id="status">Status: waiting for sample.</p>
+    </div>
+    <div class="sample-buttons">
+      <button type="button" class="sample-btn" data-sample="sniper">Momentum Sniper</button>
+      <button type="button" class="sample-btn" data-sample="farmer">Airdrop Farmer</button>
+      <button type="button" class="sample-btn" data-sample="panic">Panic Seller</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <section class="panel input">
+      <div class="head"><h2>Wallet Activity Input</h2><small>Paste or load sample data</small></div>
+      <textarea id="walletInput" spellcheck="false" placeholder="Click Momentum Sniper / Airdrop Farmer / Panic Seller to load a test wallet..."></textarea>
+      <div class="button-row">
+        <button type="button" id="loadSample" class="primary">Load Momentum Sniper Sample</button>
+        <button type="button" id="analyzeBtn" class="secondary">Analyze Wallet</button>
+        <button type="button" id="clearBtn" class="secondary">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel radar">
+      <div class="head"><h2>Behavior Radar</h2><small>profile vectors</small></div>
+      <canvas id="radar" width="520" height="420"></canvas>
+    </section>
+
+    <section class="panel metrics">
+      <div class="head"><h2>Strategy Fingerprint</h2><small>behavior tags</small></div>
+      <div id="metrics" class="empty">No analysis yet.</div>
+    </section>
+
+    <section class="panel timeline">
+      <div class="head"><h2>Trade Timeline</h2><small>sample sequence</small></div>
+      <div id="timeline" class="empty">No timeline yet.</div>
+    </section>
+
+    <section class="panel memo">
+      <div class="head"><h2>MiMo Reasoning Memo</h2><small>copytrade caution</small></div>
+      <pre id="memo">No memo yet. Load a wallet sample and click Analyze Wallet.</pre>
+    </section>
+
+    <section class="panel report">
+      <div class="head"><h2>Exportable Report</h2><small>Markdown output</small></div>
+      <pre id="report">No report generated yet.</pre>
+      <button type="button" id="exportReport" class="primary">Download Markdown Report</button>
+    </section>
+  </section>
+</main>
+
+<footer>WalletPersona Lab · MiMo-ready wallet intelligence demo</footer>
+<script src="app.js?v=fix2"></script>
+</body>
+</html>
