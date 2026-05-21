@@ -1,0 +1,6 @@
+Project: WalletPersona Lab
+
+WalletPersona Lab is an onchain wallet behavior profiler for copytrade and risk intelligence. It converts wallet activity into a persona card, behavior radar, timeline, strategy fingerprint, copytrade suitability score, and MiMo reasoning memo.
+
+Live Demo:
+http://52.221.221.71/walletpersona-lab/

@@ -1,0 +1,12 @@
+[project]
+name="walletpersona-lab"
+version="1.0.0"
+description="Onchain wallet behavior profiler for Xiaomi MiMo"
+readme="README.md"
+requires-python=">=3.10"
+dependencies=[]
+[project.scripts]
+walletpersona="walletpersona_lab.cli:main"
+[tool.pytest.ini_options]
+pythonpath=["src"]
+testpaths=["tests"]

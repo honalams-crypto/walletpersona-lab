@@ -1,0 +1,1 @@
+{"name":"walletpersona-lab","version":"1.0.0","description":"Onchain wallet behavior profiler for Xiaomi MiMo","scripts":{"serve":"python3 -m http.server 8097 -d app"},"license":"MIT"}
